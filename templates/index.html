@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Credit Card Fraud Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="background"></div>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">AI / ML PROJECT</p>
+                <h1>Credit Card<br><span>Fraud Detection</span></h1>
+                <p class="subtitle">
+                    Enter transaction features and let the machine-learning model
+                    estimate whether the transaction is legitimate or potentially fraudulent.
+                </p>
+            </div>
+            <div class="model-card">
+                <div class="pulse"></div>
+                <strong>ML MODEL</strong>
+                <small>Logistic Regression</small>
+            </div>
+        </section>
+
+        <section class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Transaction Details</h2>
+                    <p>Use the demo values or enter your own feature values.</p>
+                </div>
+                <button id="demoBtn" class="secondary-btn">Load Demo</button>
+            </div>
+
+            <form id="fraudForm">
+                <div class="grid top-grid">
+                    <label>
+                        Transaction Time
+                        <input type="number" id="Time" name="Time" value="36000" step="any">
+                    </label>
+
+                    <label>
+                        Transaction Amount
+                        <input type="number" id="Amount" name="Amount" value="120.50" min="0" step="0.01">
+                    </label>
+                </div>
+
+                <div class="features-title">
+                    <h3>PCA Features</h3>
+                    <span>V1 – V28</span>
+                </div>
+
+                <div id="featuresGrid" class="grid feature-grid"></div>
+
+                <button type="submit" class="predict-btn">
+                    <span>Analyze Transaction</span>
+                    <span>→</span>
+                </button>
+            </form>
+
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <span>Analyzing transaction...</span>
+            </div>
+
+            <div id="result" class="result hidden">
+                <div class="result-icon" id="resultIcon">✓</div>
+                <div class="result-main">
+                    <p class="result-label">MODEL PREDICTION</p>
+                    <h2 id="resultText">Legitimate Transaction</h2>
+                    <p id="riskText">Risk level: Low</p>
+                </div>
+                <div class="probability">
+                    <span>Fraud Probability</span>
+                    <strong id="probability">0%</strong>
+                </div>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+        </section>
+
+        <footer>
+            <span>Python · Pandas · Scikit-learn · Flask</span>
+            <span>Fraud Detection Dashboard</span>
+        </footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
